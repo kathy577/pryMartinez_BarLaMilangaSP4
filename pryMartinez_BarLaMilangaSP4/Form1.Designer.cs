@@ -296,7 +296,6 @@
             // 
             btnGuardar.Location = new Point(342, 254);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(75, 23);
             btnGuardar.TabIndex = 20;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
