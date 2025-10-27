@@ -54,7 +54,6 @@
             label8 = new Label();
             tabpages = new TabControl();
             TabCarga = new TabPage();
-            lstMozo = new ListBox();
             btnGuardar = new Button();
             tabValidacion = new TabPage();
             listBox1 = new ListBox();
@@ -280,7 +279,6 @@
             // 
             // TabCarga
             // 
-            TabCarga.Controls.Add(lstMozo);
             TabCarga.Controls.Add(btnGuardar);
             TabCarga.Controls.Add(cmbMozos);
             TabCarga.Controls.Add(dgvVentas);
@@ -293,15 +291,6 @@
             TabCarga.Text = "Carga ";
             TabCarga.UseVisualStyleBackColor = true;
             TabCarga.Click += tabPage1_Click;
-            // 
-            // lstMozo
-            // 
-            lstMozo.FormattingEnabled = true;
-            lstMozo.ItemHeight = 15;
-            lstMozo.Location = new Point(39, 243);
-            lstMozo.Name = "lstMozo";
-            lstMozo.Size = new Size(224, 34);
-            lstMozo.TabIndex = 21;
             // 
             // btnGuardar
             // 
@@ -429,7 +418,6 @@
         private ListBox listBox1;
         private TabPage tabConsulta;
         private Button btnGuardar;
-        private ListBox lstMozo;
         private TextBox txtNombre;
         private Label label9;
     }
