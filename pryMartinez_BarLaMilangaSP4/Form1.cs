@@ -6,56 +6,8 @@ namespace pryMartinez_BarLaMilangaSP4
         {
             InitializeComponent();
         }
-        string[] mozos = { "Julio", "Esteban", "Javier", "Gonzalo", "Alberto" };
-        string[] categorias = { "Comidas", "Bebidas sin alcohol", "Bebidas con alcohol", "Postres" };
+        string[] mozosIngresados = new string[5];
         float[,] ventas = new float[5, 4];
-        bool[] mozoCargado = new bool[5];
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            dgvVentas.ColumnCount = categorias.Length;
-            for (int i = 0; i < categorias.Length; i++)
-                dgvVentas.Columns[i].Name = categorias[i];
-
-            dgvVentas.RowCount = mozos.Length;
-            for (int i = 0; i < mozos.Length; i++)
-                dgvVentas.Rows[i].HeaderCell.Value = mozos[i];
-            dgvVentas.RowHeadersVisible = true;
-        }
-
-
-
-
-        private void btnValidarDatos_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < dgvVentas.RowCount; i++)
-            {
-                for (int j = 0; j < dgvVentas.ColumnCount; j++)
-                {
-                    object celda = dgvVentas.Rows[i].Cells[j].Value;
-                    if (celda == null || string.IsNullOrWhiteSpace(celda.ToString()))
-                    {
-                        MessageBox.Show($"Falta dato en fila {i + 1}, columna {categorias[j]}.");
-                        btnMozo.Enabled = false; // Mozo del día
-                        btnTotal.Enabled = false; // Totales
-                        return;
-                    }
-
-                    if (!float.TryParse(celda.ToString(), out float valor))
-                    {
-                        MessageBox.Show($"Dato inválido en fila {i + 1}, columna {categorias[j]}.");
-                        btnMozo.Enabled = false;
-                        btnTotal.Enabled = false;
-                        return;
-                    }
-
-                    ventas[i, j] = valor;
-                }
-            }
-
-            MessageBox.Show("Todos los datos son válidos.");
-            btnMozo.Enabled = true;
-            btnTotal.Enabled = true;
-        }
 
         private void button2_Click(object sender, EventArgs e)
         {
@@ -74,10 +26,12 @@ namespace pryMartinez_BarLaMilangaSP4
                     mejorMozo = i;
                 }
             }
+        
 
-            txtNombre.Text = mozos[mejorMozo];
+            txtNombre.Text = mozosIngresados[mejorMozo];
             txtMozoImporte.Text = maxTotal.ToString("F2");
         }
+
 
         private void button3_Click(object sender, EventArgs e)
         {
@@ -128,7 +82,64 @@ namespace pryMartinez_BarLaMilangaSP4
 
         private void btnDatos_Click(object sender, EventArgs e)
         {
+            List<string> errores = new List<string>();
+            int mozosValidos = 0;
 
+            for (int i = 0; i < dgvVentas.RowCount; i++)
+            {
+                object nombre = dgvVentas.Rows[i].Cells[0].Value;
+
+                // Si no hay nombre, se ignora toda la fila
+                if (nombre == null || string.IsNullOrWhiteSpace(nombre.ToString()))
+                    continue;
+
+                mozosIngresados[i] = nombre.ToString();
+                bool filaValida = true;
+
+                for (int j = 1; j < dgvVentas.ColumnCount; j++)
+                {
+                    object celda = dgvVentas.Rows[i].Cells[j].Value;
+                    if (celda == null || string.IsNullOrWhiteSpace(celda.ToString()))
+                    {
+                        errores.Add($"Falta dato en fila {i + 1}, columna {dgvVentas.Columns[j].HeaderText}.");
+                        filaValida = false;
+                    }
+                    else if (!float.TryParse(celda.ToString(), out float valor))
+                    {
+                        errores.Add($"Dato inválido en fila {i + 1}, columna {dgvVentas.Columns[j].HeaderText}.");
+                        filaValida = false;
+                    }
+                    else
+                    {
+                        ventas[i, j - 1] = valor;
+                    }
+                }
+
+                if (filaValida)
+                    mozosValidos++;
+            }
+
+            if (mozosValidos == 0)
+            {
+                MessageBox.Show("No se ingresó ningún mozo válido.");
+                btnMozo.Enabled = false;
+                btnTotal.Enabled = false;
+                return;
+            }
+
+            if (errores.Count > 0)
+            {
+                string mensaje = " Se encontraron los siguientes errores:\n\n" + string.Join("\n", errores);
+                MessageBox.Show(mensaje);
+                btnMozo.Enabled = false;
+                btnTotal.Enabled = false;
+            }
+            else
+            {
+                MessageBox.Show($"Datos validados correctamente. Se ingresaron {mozosValidos} mozo(s).");
+                btnMozo.Enabled = true;
+                btnTotal.Enabled = true;
+            }
         }
 
         private void label5_Click(object sender, EventArgs e)
@@ -151,23 +162,19 @@ namespace pryMartinez_BarLaMilangaSP4
 
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void Form1_Load_1(object sender, EventArgs e)
         {
-            int index = cmbMozos.SelectedIndex;
-            for (int j = 0; j < dgvVentas.ColumnCount; j++)
-            {
-                string celda = dgvVentas.Rows[0].Cells[j].Value?.ToString();
-                if (!float.TryParse(celda, out float valor))
-                {
-                    MessageBox.Show($"Error en categoría {categorias[j]}. Ingrese un número válido.");
-                    return;
-                }
-                ventas[index, j] = valor;
-            }
+            dgvVentas.AllowUserToAddRows = false;
 
-            mozoCargado[index] = true;
-            lstMozo.Text = $"Datos guardados para {mozos[index]}";
+            dgvVentas.ColumnCount = 5;
+            dgvVentas.Columns[0].Name = "Mozo";
+            dgvVentas.Columns[1].Name = "Comidas";
+            dgvVentas.Columns[2].Name = "Bebidas sin alcohol";
+            dgvVentas.Columns[3].Name = "Bebidas con alcohol";
+            dgvVentas.Columns[4].Name = "Postres";
+
+            dgvVentas.RowCount = 5;
         }
     }
-    
+
 }

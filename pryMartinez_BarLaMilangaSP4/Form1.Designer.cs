@@ -29,15 +29,10 @@
         private void InitializeComponent()
         {
             dgvVentas = new DataGridView();
-            colComidas = new DataGridViewTextBoxColumn();
-            colBebidasalcohol = new DataGridViewTextBoxColumn();
-            colBebidasSinAlcohol = new DataGridViewTextBoxColumn();
-            colPostres = new DataGridViewTextBoxColumn();
             btnDatos = new Button();
             btnMozo = new Button();
             btnTotal = new Button();
             btnCerrar = new Button();
-            label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
@@ -50,57 +45,37 @@
             label6 = new Label();
             label7 = new Label();
             txtTotalPostres = new TextBox();
-            cmbMozos = new ComboBox();
             label8 = new Label();
             tabpages = new TabControl();
             TabCarga = new TabPage();
-            btnGuardar = new Button();
-            tabValidacion = new TabPage();
-            listBox1 = new ListBox();
             tabConsulta = new TabPage();
             txtNombre = new TextBox();
             label9 = new Label();
+            colMozos = new DataGridViewTextBoxColumn();
+            colComidas = new DataGridViewTextBoxColumn();
+            colBebidasalcohol = new DataGridViewTextBoxColumn();
+            colBebidasSinAlcohol = new DataGridViewTextBoxColumn();
+            colPostres = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvVentas).BeginInit();
             tabpages.SuspendLayout();
             TabCarga.SuspendLayout();
-            tabValidacion.SuspendLayout();
             tabConsulta.SuspendLayout();
             SuspendLayout();
             // 
             // dgvVentas
             // 
             dgvVentas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvVentas.Columns.AddRange(new DataGridViewColumn[] { colComidas, colBebidasalcohol, colBebidasSinAlcohol, colPostres });
-            dgvVentas.Location = new Point(6, 21);
+            dgvVentas.Columns.AddRange(new DataGridViewColumn[] { colMozos, colComidas, colBebidasalcohol, colBebidasSinAlcohol, colPostres });
+            dgvVentas.Location = new Point(6, 16);
             dgvVentas.Name = "dgvVentas";
-            dgvVentas.Size = new Size(444, 150);
+            dgvVentas.Size = new Size(523, 204);
             dgvVentas.TabIndex = 0;
-            // 
-            // colComidas
-            // 
-            colComidas.HeaderText = "Comidas";
-            colComidas.Name = "colComidas";
-            // 
-            // colBebidasalcohol
-            // 
-            colBebidasalcohol.HeaderText = "Bebidas con alcohol ";
-            colBebidasalcohol.Name = "colBebidasalcohol";
-            // 
-            // colBebidasSinAlcohol
-            // 
-            colBebidasSinAlcohol.HeaderText = "Bebidas sin Alcohol";
-            colBebidasSinAlcohol.Name = "colBebidasSinAlcohol";
-            // 
-            // colPostres
-            // 
-            colPostres.HeaderText = "Postres";
-            colPostres.Name = "colPostres";
             // 
             // btnDatos
             // 
-            btnDatos.Location = new Point(354, 136);
+            btnDatos.Location = new Point(418, 256);
             btnDatos.Name = "btnDatos";
-            btnDatos.Size = new Size(89, 34);
+            btnDatos.Size = new Size(111, 30);
             btnDatos.TabIndex = 1;
             btnDatos.Text = "Validar Datos";
             btnDatos.UseVisualStyleBackColor = true;
@@ -128,7 +103,7 @@
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(406, 337);
+            btnCerrar.Location = new Point(473, 339);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(86, 24);
             btnCerrar.TabIndex = 4;
@@ -136,16 +111,6 @@
             btnCerrar.UseMnemonic = false;
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += button4_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(6, 192);
-            label1.Name = "label1";
-            label1.Size = new Size(100, 15);
-            label1.TabIndex = 5;
-            label1.Text = "Seleccionar Mozo";
-            label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -246,16 +211,6 @@
             txtTotalPostres.Size = new Size(100, 23);
             txtTotalPostres.TabIndex = 18;
             // 
-            // cmbMozos
-            // 
-            cmbMozos.FormattingEnabled = true;
-            cmbMozos.Items.AddRange(new object[] { "Julio", " Esteban", "Javier", "Gonzalo", "Alberto." });
-            cmbMozos.Location = new Point(115, 189);
-            cmbMozos.Name = "cmbMozos";
-            cmbMozos.Size = new Size(128, 23);
-            cmbMozos.TabIndex = 19;
-            cmbMozos.SelectedIndexChanged += cmbMozos_SelectedIndexChanged;
-            // 
             // label8
             // 
             label8.AutoSize = true;
@@ -269,58 +224,25 @@
             // tabpages
             // 
             tabpages.Controls.Add(TabCarga);
-            tabpages.Controls.Add(tabValidacion);
             tabpages.Controls.Add(tabConsulta);
             tabpages.Location = new Point(16, 12);
             tabpages.Name = "tabpages";
             tabpages.SelectedIndex = 0;
-            tabpages.Size = new Size(476, 320);
+            tabpages.Size = new Size(543, 320);
             tabpages.TabIndex = 21;
             // 
             // TabCarga
             // 
-            TabCarga.Controls.Add(btnGuardar);
-            TabCarga.Controls.Add(cmbMozos);
+            TabCarga.Controls.Add(btnDatos);
             TabCarga.Controls.Add(dgvVentas);
-            TabCarga.Controls.Add(label1);
             TabCarga.Location = new Point(4, 24);
             TabCarga.Name = "TabCarga";
             TabCarga.Padding = new Padding(3);
-            TabCarga.Size = new Size(468, 292);
+            TabCarga.Size = new Size(535, 292);
             TabCarga.TabIndex = 0;
             TabCarga.Text = "Carga ";
             TabCarga.UseVisualStyleBackColor = true;
             TabCarga.Click += tabPage1_Click;
-            // 
-            // btnGuardar
-            // 
-            btnGuardar.Location = new Point(342, 254);
-            btnGuardar.Name = "btnGuardar";
-            btnGuardar.TabIndex = 20;
-            btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = true;
-            btnGuardar.Click += btnGuardar_Click;
-            // 
-            // tabValidacion
-            // 
-            tabValidacion.Controls.Add(listBox1);
-            tabValidacion.Controls.Add(btnDatos);
-            tabValidacion.Location = new Point(4, 24);
-            tabValidacion.Name = "tabValidacion";
-            tabValidacion.Padding = new Padding(3);
-            tabValidacion.Size = new Size(468, 292);
-            tabValidacion.TabIndex = 1;
-            tabValidacion.Text = "Validacion";
-            tabValidacion.UseVisualStyleBackColor = true;
-            // 
-            // listBox1
-            // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(28, 21);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(413, 94);
-            listBox1.TabIndex = 2;
             // 
             // tabConsulta
             // 
@@ -343,7 +265,7 @@
             tabConsulta.Location = new Point(4, 24);
             tabConsulta.Name = "tabConsulta";
             tabConsulta.Padding = new Padding(3);
-            tabConsulta.Size = new Size(468, 292);
+            tabConsulta.Size = new Size(535, 292);
             tabConsulta.TabIndex = 2;
             tabConsulta.Text = "Consulta";
             tabConsulta.UseVisualStyleBackColor = true;
@@ -364,21 +286,45 @@
             label9.TabIndex = 21;
             label9.Text = "Nombre del Mozo";
             // 
+            // colMozos
+            // 
+            colMozos.HeaderText = "Mozos";
+            colMozos.Name = "colMozos";
+            // 
+            // colComidas
+            // 
+            colComidas.HeaderText = "Comidas";
+            colComidas.Name = "colComidas";
+            // 
+            // colBebidasalcohol
+            // 
+            colBebidasalcohol.HeaderText = "Bebidas con alcohol ";
+            colBebidasalcohol.Name = "colBebidasalcohol";
+            // 
+            // colBebidasSinAlcohol
+            // 
+            colBebidasSinAlcohol.HeaderText = "Bebidas sin Alcohol";
+            colBebidasSinAlcohol.Name = "colBebidasSinAlcohol";
+            // 
+            // colPostres
+            // 
+            colPostres.HeaderText = "Postres";
+            colPostres.Name = "colPostres";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(504, 375);
+            ClientSize = new Size(570, 375);
             Controls.Add(tabpages);
             Controls.Add(label2);
             Controls.Add(btnCerrar);
             Name = "Form1";
             Text = "Bar la Milanga";
+            Load += Form1_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvVentas).EndInit();
             tabpages.ResumeLayout(false);
             TabCarga.ResumeLayout(false);
-            TabCarga.PerformLayout();
-            tabValidacion.ResumeLayout(false);
             tabConsulta.ResumeLayout(false);
             tabConsulta.PerformLayout();
             ResumeLayout(false);
@@ -388,15 +334,10 @@
         #endregion
 
         private DataGridView dgvVentas;
-        private DataGridViewTextBoxColumn colComidas;
-        private DataGridViewTextBoxColumn colBebidasalcohol;
-        private DataGridViewTextBoxColumn colBebidasSinAlcohol;
-        private DataGridViewTextBoxColumn colPostres;
         private Button btnDatos;
         private Button btnMozo;
         private Button btnTotal;
         private Button btnCerrar;
-        private Label label1;
         private Label label2;
         private Label label3;
         private Label label4;
@@ -409,15 +350,16 @@
         private Label label6;
         private Label label7;
         private TextBox txtTotalPostres;
-        private ComboBox cmbMozos;
         private Label label8;
         private TabControl tabpages;
         private TabPage TabCarga;
-        private TabPage tabValidacion;
-        private ListBox listBox1;
         private TabPage tabConsulta;
-        private Button btnGuardar;
         private TextBox txtNombre;
         private Label label9;
+        private DataGridViewTextBoxColumn colMozos;
+        private DataGridViewTextBoxColumn colComidas;
+        private DataGridViewTextBoxColumn colBebidasalcohol;
+        private DataGridViewTextBoxColumn colBebidasSinAlcohol;
+        private DataGridViewTextBoxColumn colPostres;
     }
 }
