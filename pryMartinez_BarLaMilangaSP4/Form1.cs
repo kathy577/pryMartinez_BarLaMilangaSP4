@@ -1,4 +1,4 @@
-namespace pryMartinez_BarLaMilangaSP4
+Ôªønamespace pryMartinez_BarLaMilangaSP4
 {
     public partial class Form1 : Form
     {
@@ -26,7 +26,7 @@ namespace pryMartinez_BarLaMilangaSP4
                     mejorMozo = i;
                 }
             }
-        
+
 
             txtNombre.Text = mozosIngresados[mejorMozo];
             txtMozoImporte.Text = maxTotal.ToString("F2");
@@ -106,7 +106,7 @@ namespace pryMartinez_BarLaMilangaSP4
                     }
                     else if (!float.TryParse(celda.ToString(), out float valor))
                     {
-                        errores.Add($"Dato inv·lido en fila {i + 1}, columna {dgvVentas.Columns[j].HeaderText}.");
+                        errores.Add($"Dato inv√°lido en fila {i + 1}, columna {dgvVentas.Columns[j].HeaderText}.");
                         filaValida = false;
                     }
                     else
@@ -121,7 +121,7 @@ namespace pryMartinez_BarLaMilangaSP4
 
             if (mozosValidos == 0)
             {
-                MessageBox.Show("No se ingresÛ ning˙n mozo v·lido.");
+                MessageBox.Show("No se ingres√≥ ning√∫n mozo v√°lido.");
                 btnMozo.Enabled = false;
                 btnTotal.Enabled = false;
                 return;
@@ -174,6 +174,43 @@ namespace pryMartinez_BarLaMilangaSP4
             dgvVentas.Columns[4].Name = "Postres";
 
             dgvVentas.RowCount = 5;
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            // Limpiar grilla
+            for (int i = 0; i < dgvVentas.RowCount; i++)
+            {
+                for (int j = 0; j < dgvVentas.ColumnCount; j++)
+                {
+                    dgvVentas.Rows[i].Cells[j].Value = "";
+                }
+            }
+
+            // Reiniciar arreglos
+            for (int i = 0; i < mozosIngresados.Length; i++)
+                mozosIngresados[i] = "";
+
+            for (int i = 0; i < ventas.GetLength(0); i++)
+            {
+                for (int j = 0; j < ventas.GetLength(1); j++)
+                    ventas[i, j] = 0;
+            }
+
+            // Limpiar TextBox
+            txtNombre.Text = "";
+            txtMozoImporte.Text = "";
+            txtTotalGeneral.Text = "";
+            txtTotalComidas.Text = "";
+            txtTotalSinAlcohol.Text = "";
+            txtTotalConAlcohol.Text = "";
+            txtTotalPostres.Text = "";
+
+            // Desactivar botones
+            btnMozo.Enabled = false;
+            btnTotal.Enabled = false;
+
+            MessageBox.Show("üßπ Datos limpiados correctamente.");
         }
     }
 
